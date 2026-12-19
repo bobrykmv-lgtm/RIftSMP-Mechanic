@@ -1,4 +1,5 @@
-name: Build RiftSpear
+```yaml
+name: Build RiftSMP Mechanic
 
 on:
   push:
@@ -16,26 +17,27 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
-          cache: gradle
-
-      - name: Grant execute permission
-        run: chmod +x gradlew
-        if: ${{ hashFiles('gradlew') != '' }}
 
       - name: Build with Gradle
         run: |
-          if [ -f ./gradlew ]; then
-            ./gradlew build
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew clean build
+          elif [ -f "./build.gradle" ] || [ -f "./build.gradle.kts" ]; then
+            gradle clean build
           else
-            gradle build
+            echo "ERROR: Gradle build files not found!"
+            exit 1
           fi
 
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
-          name: RiftSpear
+          name: RiftSMP-Mechanic
           path: build/libs/*.jar
+          if-no-files-found: error
+```
