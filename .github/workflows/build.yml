@@ -1,4 +1,4 @@
-name: Build RiftSMP Mechanic
+name: Build RiftSMP-Mechanic
 
 on:
   push:
@@ -21,7 +21,10 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Build with Gradle
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build plugin
         run: |
           if [ -f "./gradlew" ]; then
             chmod +x ./gradlew
@@ -30,6 +33,7 @@ jobs:
             gradle clean build
           else
             echo "ERROR: Gradle build files not found!"
+            echo "Check repository structure."
             exit 1
           fi
 
